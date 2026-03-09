@@ -5,43 +5,63 @@
 
 <struts>
 
-<package name="library" namespace="/" extends="struts-default">
+	<package name="library" namespace="/" extends="struts-default">
 
-<!-- Add Book Page -->
-<action name="addBookPage">
-<result>/addBook.jsp</result>
-</action>
+		<!-- Add Book Page -->
+		<action name="addBookPage">
+			<result>/addBook.jsp</result>
+		</action>
 
-<!-- Add Book -->
-<action name="addBook" class="com.training.action.BookAction" method="addBook">
-<result name="success" type="redirectAction">viewBooks</result>
-</action>
+		<!-- Add Book -->
+		<action name="addBook" class="com.training.action.BookAction"
+			method="addBook">
+			<result name="success" type="redirectAction">viewBooks</result>
+		</action>
 
-<!-- View Books -->
-<action name="viewBooks" class="com.training.action.BookAction" method="viewBooks">
-<result>/viewBooks.jsp</result>
-</action>
+		<!-- View Books -->
+		<action name="viewBooks" class="com.training.action.BookAction"
+			method="viewBooks">
+			<result>/viewBooks.jsp</result>
+		</action>
 
-<!-- Edit Book -->
-<action name="editBook" class="com.training.action.BookAction" method="editBook">
-<result>/updateBook.jsp</result>
-</action>
+		<!-- Edit Book -->
+		<action name="editBook" class="com.training.action.BookAction"
+			method="editBook">
+			<result>/updateBook.jsp</result>
+		</action>
 
-<!-- Update Book -->
-<action name="updateBook" class="com.training.action.BookAction" method="updateBook">
-<result name="success" type="redirectAction">viewBooks</result>
-</action>
+		<!-- Update Book -->
+		<action name="updateBook"
+			class="com.training.action.BookAction" method="updateBook">
+			<result name="success" type="redirectAction">viewBooks</result>
+		</action>
 
-<!-- Delete Book -->
-<action name="deleteBook" class="com.training.action.BookAction" method="deleteBook">
-<result name="success" type="redirectAction">viewBooks</result>
-</action>
+		<!-- Delete Book -->
+		<action name="deleteBook"
+			class="com.training.action.BookAction" method="deleteBook">
+			<result name="success" type="redirectAction">viewBooks</result>
+		</action>
 
-<!-- Search Book -->
-<action name="searchBook" class="com.training.action.BookAction" method="searchBook">
-<result>/searchResult.jsp</result>
-</action>
+		<!-- Search Book -->
+		<action name="searchBook"
+			class="com.training.action.BookAction" method="searchBook">
+			<result>/searchResult.jsp</result>
+		</action>
 
-</package>
+	</package>
+
+	<package name="bank" namespace="/" extends="struts-default">
+		<!-- <action name="formAction" class="com.training.action.FormAction"> 
+			<result name="success">bank.jsp</result> <result name="login">form.jsp</result> 
+			</action> -->
+
+		<action name="withdrawAction"
+			class="com.training.action.BankAction">
+			<result name="success">/success.jsp</result>
+			<exception-mapping exception="com.training.exception.InsufficientBalanceException" result="error" />
+			<result name="error">/error.jsp</result>
+		</action>
+
+	</package>
 
 </struts>
